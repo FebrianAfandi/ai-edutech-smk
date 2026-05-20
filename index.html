@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduAI Informatika - Media Pembelajaran Interaktif berbasis AI dan Gamifikasi untuk Sekolah Menengah Kejuruan (SMK). Mendukung Computational Thinking dan HOTS.">
+    <meta name="author" content="EduAI Team">
+    <title>EduAI Informatika - AI-Enhanced SMK Learning Engine</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- App Shell Container -->
+    <div id="app-container" class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i data-lucide="cpu" class="neon-glow-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>EduAI</h2>
+                    <span>Informatika SMK</span>
+                </div>
+            </div>
+
+            <!-- Mini User Profile in Sidebar -->
+            <div class="sidebar-user-card glass-panel">
+                <div class="user-avatar-container">
+                    <div class="user-avatar">SMK</div>
+                    <span class="user-status-dot"></span>
+                </div>
+                <div class="user-info">
+                    <h4 class="user-name">Siswa Informatika</h4>
+                    <span class="user-role">Adaptive Learner</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#/landing" class="nav-link active" data-page="landing">
+                            <i data-lucide="home"></i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/dashboard" class="nav-link" data-page="dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/materi" class="nav-link" data-page="materi">
+                            <i data-lucide="book-open"></i>
+                            <span>Materi Interaktif</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/chatbot" class="nav-link" data-page="chatbot">
+                            <i data-lucide="message-square-code"></i>
+                            <span>AI Chat Simulator</span>
+                            <span class="badge-new">SIM</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/kuis" class="nav-link" data-page="kuis">
+                            <i data-lucide="brain-circuit"></i>
+                            <span>Kuis HOTS</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/coding-lab" class="nav-link" data-page="coding-lab">
+                            <i data-lucide="terminal"></i>
+                            <span>Virtual Code Lab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#/stats" class="nav-link" data-page="stats">
+                            <i data-lucide="bar-chart-3"></i>
+                            <span>Statistik Belajar</span>
+                        </a>
+                    </li>
+                    <li id="nav-item-teacher" class="hidden">
+                        <a href="#/teacher" class="nav-link" data-page="teacher">
+                            <i data-lucide="graduation-cap"></i>
+                            <span>Dashboard Guru</span>
+                        </a>
+                    </li>
+                    <li id="nav-item-logout" class="hidden">
+                        <a href="#/logout" class="nav-link" data-page="logout" style="color: var(--accent-red) !important;">
+                            <i data-lucide="log-out" style="stroke: var(--accent-red) !important;"></i>
+                            <span>Keluar</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>&copy; 2026 EduAI Informatika</p>
+                <small>Media Pembelajaran AI</small>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header glass-panel">
+                <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+                
+                <div class="header-academic-title">
+                    <span>Inovasi Pembelajaran: AI-Education & Computational Thinking</span>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Gamification Header stats -->
+                    <div class="gamification-status glass-panel" id="trigger-daily-challenge" onclick="document.getElementById('modal-daily').classList.remove('hidden')">
+                        <div class="stat-item text-xp">
+                            <i data-lucide="zap"></i>
+                            <span id="user-xp-display">0</span>
+                            <span class="unit">XP</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item text-level">
+                            <i data-lucide="award"></i>
+                            <span id="user-level-display">Lvl 1</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme toggle -->
+                    <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="moon-icon"></i>
+                        <i data-lucide="sun" class="sun-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Container (Dynamic Rendered Views) -->
+            <div class="view-container" id="view-container">
+                <!-- SPA rendering dynamic views -->
+            </div>
+
+            <!-- Footer Modern -->
+            <footer class="footer-modern">
+                <div class="footer-col">
+                    <h4>EduAI Informatika</h4>
+                    <p style="font-size:12px; color:var(--text-secondary); max-width:250px; line-height:1.5; margin-top:8px;">Media pembelajaran interaktif berbasis AI Offline & Gamifikasi pendukung kurikulum Informatika SMK.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi Pintar</h4>
+                    <ul>
+                        <li><a href="#/dashboard">Dashboard</a></li>
+                        <li><a href="#/materi">Materi Interaktif</a></li>
+                        <li><a href="#/chatbot">AI Chat Simulator</a></li>
+                        <li><a href="#/kuis">Kuis HOTS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul>
+                        <li><span style="font-size:12px; color:var(--text-secondary)">Email: admin@smk.edu.id</span></li>
+                        <li><span style="font-size:12px; color:var(--text-secondary)">Lab Informatika SMK Indonesia</span></li>
+                    </ul>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Notification Popup Center for Gamification Alerts -->
+    <div id="game-toast-container" class="toast-container"></div>
+
+    <!-- Daily Challenge Modal Overlay -->
+    <div id="modal-daily" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3><i data-lucide="calendar-check" class="text-level"></i> Daily Challenge</h3>
+                <button class="modal-close-btn" onclick="document.getElementById('modal-daily').classList.add('hidden')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="subtitle">Selesaikan tantangan harian untuk melipatgandakan XP Anda!</p>
+                <div class="challenges-list" id="daily-challenges-list">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Up / Badge Unlocked Modals -->
+    <div id="modal-achievement" class="modal-overlay hidden">
+        <div class="modal-content achievement-modal glass-panel text-center">
+            <div class="achievement-effect-bg"></div>
+            <div class="achievement-icon-wrapper" id="achievement-icon-container">
+                <i data-lucide="trophy"></i>
+            </div>
+            <h2 id="achievement-title">Pencapaian Baru!</h2>
+            <p id="achievement-desc">Anda telah membuka badge baru</p>
+            <div class="achievement-rewards" id="achievement-rewards">
+                <span>+50 XP</span>
+            </div>
+            <button class="btn btn-primary btn-glow" onclick="document.getElementById('modal-achievement').classList.add('hidden')">Luar Biasa!</button>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/data.js" type="module"></script>
+    <script src="js/gamification.js" type="module"></script>
+    <script src="js/chatbot.js" type="module"></script>
+    <script src="js/quiz.js" type="module"></script>
+    <script src="js/coding-lab.js" type="module"></script>
+    <script src="js/stats.js" type="module"></script>
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
